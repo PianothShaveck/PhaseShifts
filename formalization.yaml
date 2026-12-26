@@ -1,0 +1,783 @@
+version: v0.4
+project:
+  name: Phase shifts of integer tetration in squarefree radices
+  description: We study the first digit where successive power towers disagree, subtracting the taller
+    tower's digit modulo the radix. For squarefree radices greater than one that do not divide the
+    tower base, we prove the multiplier law, the sharp one-step bound on the delay after constant
+    speed, the multiplicative lower bound in the composite case and the exact spectrum of least eventual
+    periods. Every divisor of the Carmichael value occurs for infinitely many bases even in arbitrary
+    radices greater than one. In decimal we classify the ordered cycles from the first stable height,
+    with 21 for odd bases and exactly 14 for even bases, determine the first witnesses, and prove
+    a two-step law for circular distance alongside counterexamples for ordinary distance. We also
+    treat p-adic prediction, block frequencies and entropy, polynomial iteration, finite sample counts
+    and the first column beyond the common suffix.
+  authors:
+  - name: Aldo Roberto Pessolano
+    github: PianothShaveck
+    orcid: 0009-0005-6539-2249
+  responsible_maintainers:
+  - name: Aldo Roberto Pessolano
+    github: PianothShaveck
+    orcid: 0009-0005-6539-2249
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.NT
+  msc2020:
+  - 11A07
+  - 11A63
+sources:
+- title: Phase shifts of integer tetration in squarefree radices
+  authors:
+  - name: Marco Ripà
+    orcid: 0000-0002-6036-5541
+  - name: Aldo Roberto Pessolano
+    github: PianothShaveck
+    orcid: 0009-0005-6539-2249
+  type: manuscript
+  location: Manuscript v5, 26 December 2026, Sections 1–8 and Tables 1–2. Zenodo file version 5.1.
+  relationship: formalizes
+  note: The deposited TeX and PDF carry the corrected ORCID for Marco Ripà. The accompanying supplement
+    supplies the proof sources. See the README for the integration changes.
+  id: https://doi.org/10.5281/zenodo.25669493
+- title: A compact notation for peculiar properties characterizing integer tetration
+  authors:
+  - name: Marco Ripà
+    orcid: 0000-0002-6036-5541
+  - G. Di Pietro
+  type: article
+  id: https://doi.org/10.7546/nntdm.2026.32.3.477-496
+  location: Conjecture 3.1, last line of (3.4)
+  relationship: background
+  note: Only the inequality restated as (4) is treated here. Camdon Ogle communicated a previous proof
+    and Lean 4.19.0 formalization to Marco Ripà on 6 December 2026, followed by an unpublished manuscript
+    on 8 December. Our Lean deduction is independent.
+- title: 'Graham’s number stable digits: An exact solution'
+  authors:
+  - name: Marco Ripà
+    orcid: 0000-0002-6036-5541
+  type: article
+  location: Appendix, conjecture on decimal cycles
+  id: https://doi.org/10.7546/nntdm.2025.31.3.607-616
+  relationship: background
+- title: On the constant congruence speed of tetration
+  authors:
+  - name: Marco Ripà
+    orcid: 0000-0002-6036-5541
+  type: article
+  location: Conjecture 2 as restated in Section 7 of the 2026 manuscript
+  id: https://doi.org/10.7546/nntdm.2020.26.3.245-260
+  relationship: background
+related_formalizations:
+- id: https://github.com/lefttosolve2/open-math-agents/pull/218026
+  relationship: adapts
+  note: Decimal definitions by NOELOO6 and local lemmas credited to cdev9 (GitHub chimeric-potato).
+    See Decimal/Local.lean, PhaseSupport.lean and NOTICE.txt. The period claims here quantify over
+    the entire tail.
+- id: https://github.com/lefttosolve2/open-math-agents/pull/137883
+  relationship: other
+  note: NOELOO6, earlier inclusion among the 21 words. Bibliographic reference.
+- id: https://github.com/lefttosolve2/open-math-agents/pull/143031
+  relationship: other
+  note: julianibarz, earlier work cited in Section 7. Bibliographic reference.
+- id: https://github.com/lefttosolve2/open-math-agents/pull/185704
+  relationship: other
+  note: NOELOO6, including compressDigits_even_geom_mem. Bibliographic reference.
+status:
+  scope: The comparison covers 124 statements in the substantive proof project, including the 21 additions
+    to the supplement. The independent Challenge contains only intentional theorem holes. The finite
+    theorems establish counts and arithmetic conclusions. No claim concerns execution history, live
+    databases, priority, or the open questions for columns k ≥ 2.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - GPT-6.3 Astra
+    framework: OpenAI Codex in T3 Code
+    tool_setup: AI agents wrote the Lean code, combined the decimal and squarefree developments and
+      the Section 7 extension, ported the project to Lean 4.36.0, integrated V5, and prepared statement
+      comparisons and audits using Lean, Lake, Comparator, con-ron, NanoDa and local scripts.
+    prompting_notes: Aldo Roberto Pessolano directed the formalization and specified the domains,
+      sign, starting heights, attribution and verification requirements.
+  notes: The record identifies the model used for integration and review. A complete model history
+    for earlier sessions, hours and costs is unavailable. The manuscript separately describes the
+    use of AI by both authors.
+fidelity:
+  divergences: Positive tower gaps are negated on reduction. S₀ is reset to zero for speed only. The
+    alternative initial valuation is examined at 21 and 301. Each prime factor in (4) has its own
+    starting height. Table 1 uses a separate ratio list, with an undefined ratio only for the word
+    5. The polynomial result gives no start bound. The numerical scripts are outside this repository.
+review:
+  status: agent-reviewed
+  reviewers: []
+  notes: AI agents compared the Lean statements and definitions with the manuscript and checked the
+    proof dependencies. No independent human statement review is claimed.
+acknowledgements: Marco Ripà and Aldo Roberto Pessolano are the manuscript authors. See the README
+  for their distinct contributions, the previous proof by Camdon Ogle, earlier work by NOELOO6, D.
+  Singh and julianibarz, and the adapted Lean code by NOELOO6 and cdev9 (GitHub chimeric-potato).
+alignment:
+  namespace: Decimal, Phase, PhaseV5
+  statements:
+  - source: §1
+    lean: Decimal.exact_suffix
+    module: Decimal.Semantics
+    status: proved
+    note: Congruence modulo a power of ten holds exactly up to the shared suffix length.
+  - source: §1
+    lean: Decimal.signed_digit
+    module: Decimal.Semantics
+    status: proved
+    note: The shift is the shorter tower’s digit minus its successor’s digit modulo ten, in the first
+      unmatched column.
+  - source: §§1–2
+    lean: Decimal.positive_speed
+    module: Decimal.Semantics
+    status: proved
+    note: Every permanent decimal speed on the stated domain is positive.
+  - source: §6
+    lean: Decimal.unique_word
+    module: Decimal.Odd
+    status: proved
+    note: Each admissible base determines exactly one ordered word of least period.
+  - source: §6
+    lean: Decimal.period_four
+    module: Decimal.Semantics
+    status: proved
+    note: Four is a period from the first stable height, even when the least period is shorter.
+  - source: §5
+    lean: Decimal.excluded
+    module: Decimal.Even
+    status: proved
+    note: Even bases cannot start the rotations 2684 or 8624.
+  - source: §6, Theorem 5
+    lean: Decimal.decimal_exact
+    module: Decimal.Classification
+    status: proved
+    note: Exactly the 21 listed words occur in decimal.
+  - source: §6, Theorem 5
+    lean: Decimal.even_exact
+    module: Decimal.Progressions
+    status: proved
+    note: Exactly the 14 listed words occur at even tower bases.
+  - source: §6, Theorem 5
+    lean: Decimal.odd_exact
+    module: Decimal.Semantics
+    status: proved
+    note: All 21 words occur at odd tower bases.
+  - source: §§5–6
+    lean: Decimal.families
+    module: Decimal.Progressions
+    status: proved
+    note: Each of the 14 words occurs along an infinite arithmetic progression of even bases.
+  - source: §6, Table 1
+    lean: Decimal.order_all
+    module: Decimal.Order
+    status: proved
+    note: The unrestricted table lists each word at its least admissible base, in increasing order.
+  - source: §6, Table 1
+    lean: Decimal.order_even
+    module: Decimal.Order
+    status: proved
+    note: The even-base table lists the least even witnesses in increasing order.
+  - source: §6, Table 1
+    lean: Decimal.order_odd
+    module: Decimal.Order
+    status: proved
+    note: The odd-base table lists the least odd witnesses in increasing order.
+  - source: §7
+    lean: Decimal.Section7.circular_at
+    module: Decimal.TwoSteps
+    status: proved
+    note: Circular distance between the actual digits is the shorter distance from the shift to zero.
+  - source: §7
+    lean: Decimal.Section7.circular_advanced
+    module: Decimal.TwoSteps
+    status: proved
+    note: After any number of steps at constant speed the advanced column gives that same distance
+      formula.
+  - source: §7, Corollary 6
+    lean: Decimal.Section7.corollary6
+    module: Decimal.TwoSteps
+    status: proved
+    note: A shift two heights later has the sign fixed by the least period. The circular distance
+      is unchanged.
+  - source: §7, Table 2
+    lean: Decimal.Section7.table2_odd
+    module: Decimal.Historical
+    status: proved
+    note: Base 3 gives pairs (9,3) and (9,5). Their ordinary distances differ.
+  - source: §7, Table 2
+    lean: Decimal.Section7.table2_even
+    module: Decimal.Historical
+    status: proved
+    note: Base 4 gives pairs (2,8) and (3,7). Their ordinary distances differ.
+  - source: §7
+    lean: Decimal.Section7.refute_odd
+    module: Decimal.Historical
+    status: proved
+    note: The one-step absolute-distance assertion for odd bases is false as restated in the manuscript.
+  - source: §7
+    lean: Decimal.Section7.refute_even
+    module: Decimal.Historical
+    status: proved
+    note: The two-step absolute-distance assertion for even bases is false as restated in the manuscript.
+  - source: §7
+    lean: Decimal.Section7.seven_shifts
+    module: Decimal.OneStep
+    status: proved
+    note: For base 7 the shifts at heights 7 and 8 are 6 and 8. Neither choice of sign works.
+  - source: §7
+    lean: Decimal.Section7.no_signed_one_step
+    module: Decimal.OneStep
+    status: proved
+    note: Even an index-dependent sign cannot give the proposed one-step rule for all odd bases.
+  - source: §7
+    lean: Decimal.Section7.twentyOne
+    module: Decimal.Convention
+    status: proved
+    note: Base 21 starts at height two with 2486 when the initial shared length is zero.
+  - source: §7
+    lean: Decimal.Section7.alternate_twentyOne
+    module: Decimal.Convention
+    status: proved
+    note: Using the raw valuation at height zero starts base 21 at height one with 6248.
+  - source: §7
+    lean: Decimal.Section7.order_with_replacement
+    module: Decimal.Convention
+    status: proved
+    note: Replacing that word at 21 alone gives first bases 19 and 23 for 4862 and 2486.
+  - source: §1
+    lean: Phase.suffix
+    module: Phase.Results
+    status: proved
+    note: For any radix above one the count exactly characterizes shared suffixes at positive heights.
+  - source: §1
+    lean: Phase.digit_diff
+    module: Phase.Results
+    status: proved
+    note: The signed shift is the difference of the two quotients modulo the radix in the first unmatched
+      column.
+  - source: §2, equation (2)
+    lean: Phase.signed_step
+    module: Phase.Results
+    status: proved
+    note: At a prime coprime to the base, the stride test determines the next valuation and signed
+      unit.
+  - source: §2
+    lean: Phase.odd_data
+    module: Phase.Results
+    status: proved
+    note: For odd unit primes the multiplicative order gives the slope and coefficient.
+  - source: §2
+    lean: Phase.binary_data
+    module: Phase.Results
+    status: proved
+    note: For odd bases the binary slope comes from the square of the base and the unit coefficient
+      is one.
+  - source: §3, Theorem 2, equation (6)
+    lean: Phase.squarefree_law
+    module: Phase.Results
+    status: proved
+    note: For squarefree radix not dividing the base, one multiplier governs the shifts from the anchor.
+      The exact eventual period divides the Carmichael value and begins by the next step.
+  - source: §3
+    lean: Phase.drop_exact
+    module: Phase.Start
+    status: proved
+    note: When a common prime attains the minimum at the anchor, periodicity starts exactly one step
+      later.
+  - source: §4, equation (7)
+    lean: Phase.first_product
+    module: Phase.First
+    status: proved
+    note: At a positive height the limiting speed and a nonzero product of base and shift characterize
+      being at or past the anchor.
+  - source: §4, following (7)
+    lean: Phase.sharp_anchor
+    module: Phase.First
+    status: proved
+    note: Adding a test at the preceding height characterizes the anchor itself.
+  - source: §4, Theorem 3
+    lean: Phase.spectrum
+    module: Phase.Start
+    status: proved
+    note: For squarefree radices the possible least periods outside the multiple case are exactly
+      the divisors of the Carmichael value.
+  - source: §4
+    lean: Phase.family_formula
+    module: Phase.Family
+    status: proved
+    note: For base one plus a radix power times a coprime unit, the shared length and shift have explicit
+      formulas.
+  - source: §4, Theorem 3
+    lean: Phase.realize
+    module: Phase.Family
+    status: proved
+    note: For any radix above one each divisor occurs for arbitrarily large bases with anchor two
+      and speed two.
+  - source: §4
+    lean: Phase.multiple
+    module: Phase.Multiple
+    status: proved
+    note: If the squarefree radix divides the base, the count and nonzero shift have explicit formulas.
+  - source: §4
+    lean: Phase.diverges
+    module: Phase.Multiple
+    status: proved
+    note: In the multiple case the speed has a lower bound growing linearly with height.
+  - source: §4
+    lean: Phase.constant_multiple
+    module: Phase.Multiple
+    status: proved
+    note: In the multiple case the eventual shift period is one.
+  - source: §3
+    lean: Phase.Sentinel.anchor
+    module: Phase.Sentinel
+    status: proved
+    note: In radix 15 base 5 has anchor one and speed one.
+  - source: §3
+    lean: Phase.Sentinel.digits
+    module: Phase.Sentinel
+    status: proved
+    note: In radix 15 base 5 has shift two at height one and five thereafter.
+  - source: §4
+    lean: Phase.FalseHit.example22
+    module: Phase.FalseHit
+    status: proved
+    note: Base 22 in radix 6 attains speed one early but first stabilizes at height three.
+  - source: §1
+    lean: Phase.decimal_tower
+    module: Phase.Link
+    status: proved
+    note: Both tower recursions agree at every height.
+  - source: §1
+    lean: Phase.decimal_count
+    module: Phase.Link
+    status: proved
+    note: Both suffix counts agree, including at height zero.
+  - source: §1
+    lean: Phase.decimal_digit
+    module: Phase.Link
+    status: proved
+    note: Both signed shifts agree at every positive height.
+  - source: §1
+    lean: Phase.decimal_stable
+    module: Phase.Link
+    status: proved
+    note: The additive convention agrees with constant integer speed.
+  - source: §1
+    lean: Phase.decimal_anchor
+    module: Phase.Link
+    status: proved
+    note: The two definitions select the same first stable height and speed.
+  - source: §1
+    lean: Phase.decimal_period
+    module: Phase.Link
+    status: proved
+    note: Periods of the ordered tail agree under reduction modulo ten.
+  - source: §1
+    lean: Phase.decimal_cycle
+    module: Phase.Link
+    status: proved
+    note: The decimal word length is also the least eventual period.
+  - source: §2
+    lean: Phase.local_digit
+    module: Phase.CRT
+    status: proved
+    note: Formula (1) gives the projection onto each prime component.
+  - source: §2
+    lean: Phase.stabilizes
+    module: Phase.Converge
+    status: proved
+    note: The tower residues stabilize modulo every positive integer.
+  - source: §2
+    lean: Phase.shared
+    module: Phase.Converge
+    status: proved
+    note: For a prime dividing the base the gap has explicit valuation and leading unit, with the
+      opposite sign to the shift.
+  - source: §2
+    lean: Phase.lifting
+    module: Phase.Forecast
+    status: proved
+    note: Lemma 1 gives the valuation and leading unit after exponentiation.
+  - source: §2, equation (5)
+    lean: Phase.forecast
+    module: Phase.Forecast
+    status: proved
+    note: Formula (5) predicts every later residue and the permanent replacement digit.
+  - source: §2
+    lean: Phase.local_growth
+    module: Phase.Forecast
+    status: proved
+    note: Every local valuation grows strictly from the first stable height.
+  - source: §2
+    lean: Phase.Head.exactData
+    module: Phase.Heads
+    status: proved
+    note: A p-adic leading pair determines nonvanishing and the valuation.
+  - source: §2
+    lean: Phase.tower_limit
+    module: Phase.Limit
+    status: proved
+    note: The tower converges in every ring of p-adic integers.
+  - source: §2
+    lean: Phase.leading_error
+    module: Phase.Limit
+    status: proved
+    note: The error relative to that limit has the valuation and signed leading unit of the current
+      difference.
+  - source: §3
+    lean: Phase.Sentinel.sentinel_data
+    module: Phase.Sentinel
+    status: proved
+    note: Radix 15 and base 5 give a one-step delay, with explicit coefficients.
+  - source: §4
+    lean: Phase.FalseHit.false_data
+    module: Phase.FalseHit
+    status: proved
+    note: Base 22 in radix 6 gives the stated valuations, counts, speeds and initial shift.
+  - source: §3
+    lean: Phase.FalseHit.two_six
+    module: Phase.FalseHit
+    status: proved
+    note: Radix 6 and base 2 give a constant digit before permanent speed.
+  - source: §4
+    lean: Phase.lambda_sf
+    module: Phase.Period
+    status: proved
+    note: The squarefree Carmichael exponent is the least common multiple of the prime predecessors.
+  - source: §3
+    lean: Phase.necessary
+    module: Phase.Period
+    status: proved
+    note: Even a single repeated shift after stabilization forces divisibility by the cycle length.
+  - source: §3
+    lean: Phase.cycle_from
+    module: Phase.Frequency
+    status: proved
+    note: Each phase on the cycle has a distinct first digit.
+  - source: §3
+    lean: Phase.block_card
+    module: Phase.Frequency
+    status: proved
+    note: Every positive length has exactly L blocks on the cycle.
+  - source: §3
+    lean: Phase.block_support
+    module: Phase.Frequency
+    status: proved
+    note: The finite support is exactly the set of blocks on the periodic tail.
+  - source: §3
+    lean: Phase.block_frequency
+    module: Phase.Frequency
+    status: proved
+    note: Overlapping block frequencies converge to uniform mass on the support from any starting
+      index.
+  - source: §3
+    lean: Phase.block_entropy
+    module: Phase.Frequency
+    status: proved
+    note: For every positive block length the limiting distribution has Shannon entropy log₂ L bits.
+  - source: §3
+    lean: Phase.entropy_rate
+    module: Phase.Frequency
+    status: proved
+    note: Entropy per symbol tends to zero.
+  - source: §4
+    lean: Phase.family_anchor
+    module: Phase.Family
+    status: proved
+    note: The prescribed family has first stable height two and speed t.
+  - source: §4
+    lean: Phase.family_least
+    module: Phase.Family
+    status: proved
+    note: Its least eventual period is the multiplicative order of the parameter.
+  - source: §6
+    lean: Decimal.five_counts
+    module: Phase.Examples
+    status: proved
+    note: Decimal base 5 gives the five suffix counts and first stable height four.
+  - source: §6
+    lean: Decimal.sample_values
+    module: Phase.Examples
+    status: proved
+    note: Bases 7 and 77 have the two asserted local valuation sequences.
+  - source: §1
+    lean: Decimal.threeHundredOne
+    module: Phase.Examples
+    status: proved
+    note: Base 301 has different first words under the two height-zero conventions.
+  - source: §1
+    lean: Decimal.four_cycle
+    module: Phase.Examples
+    status: proved
+    note: Base 4 has the stated first mismatch and different rotations from heights one and two.
+  - source: §2
+    lean: Phase.permanent_four
+    module: Phase.Examples
+    status: proved
+    note: All decimal towers of base 4 from height three end in 96.
+  - source: §2
+    lean: Phase.permanent_fifteen
+    module: Phase.Examples
+    status: proved
+    note: From height two the radix-15 residue is 200 modulo 225.
+  - source: §6
+    lean: Decimal.table_one
+    module: Phase.Table
+    status: proved
+    note: Both word sets and all 35 parity minima and starting heights are checked. This older statement
+      tests only the nonzero stored ratios. See PhaseV5.table_v5 for full coverage.
+  - source: §5
+    lean: Decimal.order_five
+    module: Phase.Parameters
+    status: proved
+    note: The explicit exponent equals multiplicative order modulo five.
+  - source: §5
+    lean: Decimal.even_parameters
+    module: Phase.Parameters
+    status: proved
+    note: The multiplier, initial quotient, slope and order-four obstruction hold for every admissible
+      even base.
+  - source: §5
+    lean: Decimal.two_origins
+    module: Phase.Parameters
+    status: proved
+    note: Bases 4 and 72 share a multiplier and start in distinct phases.
+  - source: §5
+    lean: Decimal.even_class
+    module: Phase.Classes
+    status: proved
+    note: The prescribed residue class preserves parity, anchor, speed and word.
+  - source: §5
+    lean: Decimal.starting_cases
+    module: Phase.Classes
+    status: proved
+    note: The two cases give the starting height and local valuations.
+  - source: §6
+    lean: Decimal.balanced_word
+    module: Phase.Tie
+    status: proved
+    note: The four unit classes of the balanced family give their stated words.
+  - source: §6
+    lean: Decimal.tied_decimal
+    module: Phase.Tie
+    status: proved
+    note: A tie at a stable height forces equal slopes, the balanced base and its exact word.
+  - source: §4
+    lean: Phase.family_congruence
+    module: Phase.Details
+    status: proved
+    note: The power congruence holds for every exponent divisible by the prescribed radix power.
+  - source: §6
+    lean: Decimal.odd_five
+    module: Phase.Details
+    status: proved
+    note: For odd multiples of five the first stable height is at least two and only the prime 2 attains
+      the minimum there and thereafter.
+  - source: §5
+    lean: Decimal.sixteen
+    module: Phase.EndFacts
+    status: proved
+    note: The sixteen candidates are exactly the nonzero pairs. The even list omits precisely the
+      order-four cycles with predecessor four.
+  - source: §6
+    lean: Decimal.odd_bound
+    module: Phase.EndFacts
+    status: proved
+    note: For odd a at least five the binary slope satisfies both exponential bounds.
+  - source: §6
+    lean: Decimal.odd_shared_increment
+    module: Phase.EndFacts
+    status: proved
+    note: For odd multiples of five the local gain at five from height two exceeds the binary slope.
+  - source: §8
+    lean: Phase.even_size
+    module: Phase.Counts
+    status: proved
+    note: The even-base test domain has 4000 elements.
+  - source: §8
+    lean: Phase.forecast_size
+    module: Phase.Counts
+    status: proved
+    note: The prediction test domain has 785 pairs.
+  - source: §8
+    lean: Phase.order_size
+    module: Phase.Counts
+    status: proved
+    note: The sum of the numbers of admissible orders is 270.
+  - source: §8
+    lean: Phase.finite_even
+    module: Phase.Counts
+    status: proved
+    note: Every base in the even sample obeys the formula for the anchor and word.
+  - source: §8
+    lean: Phase.finite_forecast
+    module: Phase.Counts
+    status: proved
+    note: Every prediction sample satisfies the congruence at the three requested heights.
+  - source: §8
+    lean: Phase.construction_orders
+    module: Phase.Counts
+    status: proved
+    note: A single unit realizes each given order at every t at least two, including two and three.
+  - source: §8
+    lean: Phase.secant_polynomial
+    module: Phase.Secant
+    status: proved
+    note: A bivariate integral polynomial gives the difference quotient and specializes to the derivative.
+  - source: §8
+    lean: Phase.ratio_limit
+    module: Phase.Secant
+    status: proved
+    note: The exact integral ratios converge to the derivative.
+  - source: §8
+    lean: Phase.polynomial_local
+    module: Phase.LocalPoly
+    status: proved
+    note: Eventually the ratios have the derivative's leading data and strictly positive valuation.
+  - source: §8
+    lean: Phase.poly_lines
+    module: Phase.Lines
+    status: proved
+    note: All prime valuations become affine and their minimum has a fixed active set.
+  - source: §8
+    lean: Phase.period_criterion
+    module: Phase.Polynomial
+    status: proved
+    note: Given the eventual affine and unit data and nonzero errors, the periods are exactly the
+      multiples of the lcm of the active orders.
+  - source: §8
+    lean: Phase.polynomial_law
+    module: Phase.Polynomial
+    status: proved
+    note: Under the original orbit hypotheses the shifts obey the CRT multiplier law and the least
+      eventual period divides the Carmichael exponent.
+  - source: §2 (3)
+    lean: PhaseV5.dataAt
+    module: V5
+    status: proved
+    note: For a squarefree radix not dividing the base, start selects the first stable height and
+      the speed is the minimum slope.
+  - source: §2 (4)
+    lean: PhaseV5.common_power
+    module: V5
+    status: proved
+    note: For a prime avoiding the base, the common exponent gives the slope plus one at 2 and the
+      slope itself elsewhere.
+  - source: §2 (4)
+    lean: PhaseV5.test_power
+    module: V5
+    status: proved
+    note: For the same primes a slope lower bound is equivalent to the corresponding prime-power congruence.
+  - source: §2 (4)
+    lean: PhaseV5.product_power
+    module: V5
+    status: proved
+    note: A fixed power congruence to one on all prime factors passes to the positive integer itself.
+  - source: §2 (4)
+    lean: PhaseV5.multiplicative_bound
+    module: V5
+    status: proved
+    note: For composite squarefree r not dividing a, the final speed of a is at least the minimum
+      final speed of its prime factors. Each base uses its own start.
+  - source: §3 (6)
+    lean: PhaseV5.components
+    module: V5
+    status: proved
+    note: For each prime of a squarefree radix the multiplier component is nonzero exactly when that
+      prime is active.
+  - source: §3 (6)
+    lean: PhaseV5.multiplier_nonzero
+    module: V5
+    status: proved
+    note: At the anchor for a squarefree radix not dividing the base, the multiplier is nonzero.
+  - source: §1, §6
+    lean: PhaseV5.four_iff
+    module: V5
+    status: proved
+    note: At the first stable decimal height, packing four shifts gives a word exactly when it is
+      the ordered APS of the entire tail.
+  - source: §1, §6
+    lean: PhaseV5.code_iff
+    module: V5
+    status: proved
+    note: For candidates among the 21 words, the numerical four-shift encoding is equivalent to the
+      full APS predicate.
+  - source: §6, Table 1
+    lean: PhaseV5.ratio_rows
+    module: V5
+    status: proved
+    note: The ratio list covers the 21 words exactly once. Every cyclic pair has the listed ratio
+      modulo five, except that division is undefined for the word 5.
+  - source: §6, Table 1
+    lean: PhaseV5.tail_ratios
+    module: V5
+    status: proved
+    note: For any realized row the ratio rule, including the zero-denominator case, holds at every
+      offset.
+  - source: §7
+    lean: PhaseV5.column_one
+    module: V5
+    status: proved
+    note: At positive heights the first column beyond the common suffix equals the shift for any radix
+      above one.
+  - source: §7
+    lean: PhaseV5.borrow
+    module: V5
+    status: proved
+    note: For base 3 in decimal at height 2 the hundreds digits give residue 1. The normalized difference
+      ends in 04. Column 14 gives zero.
+  - source: §7
+    lean: PhaseV5.col_iff
+    module: V5
+    status: proved
+    note: From any positive cutoff the eventual periods of column one coincide with those of the phase
+      sequence.
+  - source: §7
+    lean: PhaseV5.col_min_iff
+    module: V5
+    status: proved
+    note: The least positive eventual periods agree under the same conditions.
+  - source: §7
+    lean: PhaseV5.col_spectrum
+    module: V5
+    status: proved
+    note: In squarefree radices, with multiples excluded, column one realizes exactly the divisors
+      of the Carmichael value.
+  - source: §7
+    lean: PhaseV5.col_extrema
+    module: V5
+    status: proved
+    note: The minimum and maximum of this spectrum are one and the Carmichael value.
+  - source: §7
+    lean: PhaseV5.col_all
+    module: V5
+    status: proved
+    note: Every admissible tower base in a squarefree radix has a least eventual period for column
+      one.
+  - source: §6, Table 1
+    lean: PhaseV5.table_v5
+    module: V5
+    status: proved
+    note: All 35 witnesses have the asserted parity minima and first stable heights, and satisfy the
+      complete cyclic ratio rule at every offset.
+  - source: §1, §6
+    lean: PhaseV5.every_offset
+    module: V5
+    status: proved
+    note: Starting later reads the corresponding rotation of the original ordered word. Its length
+      stays minimal at every offset.
+  - source: §5, Proposition 4
+    lean: PhaseV5.even_components
+    module: V5
+    status: proved
+    note: For an admissible even base with its exact order-power factorization, only 5 is active.
+      Its multiplier equals both the explicit formula and the ratio of the first two shifts.
