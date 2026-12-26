@@ -883,7 +883,7 @@ theorem col_all (hr : 1 < r) (sf : Squarefree r) (ha : 1 < a) (hn : ¬r ∣ a) :
 
 /- Table 1, all offsets and the identification in Proposition 4. -/
 theorem table_v5 :
-    ∀ t ∈ witnesses, let (a,h,w,_) := t;
+    ∀ t ∈ witnesses, let a := t.1; let h := t.2.1; let w := t.2.2.1;
       FirstAt (fun n => n%2=a%2) a w ∧ FirstStable a h ∧
       ∃ m, (w,m) ∈ ratios ∧ ∀ i,
         ((phaseDigit a (h+i) : ZMod 5) = 0 ↔ m = 0) ∧
